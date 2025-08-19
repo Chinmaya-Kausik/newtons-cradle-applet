@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musical Newton's Cradle</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Musical Newton's Cradle</h1>
+            <div class="instructions">
+                <p>Drag balls to set positions and click "Go" to start. You can drag balls even while running! Each collision produces a musical note.</p>
+            </div>
+        </header>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="ballCount">Number of Balls:</label>
+                <input type="range" id="ballCount" min="2" max="10" value="5">
+                <span id="ballCountDisplay">5</span>
+            </div>
+            
+            <div class="control-group">
+                <label for="scaleSelect">Musical Scale:</label>
+                <select id="scaleSelect">
+                    <option value="major">C Major</option>
+                    <option value="minor">C Minor</option>
+                    <option value="pentatonic">Pentatonic</option>
+                    <option value="chromatic">Chromatic</option>
+                    <option value="blues">Blues</option>
+                    <option value="dorian">Dorian</option>
+                </select>
+            </div>
+            
+            <div class="button-group">
+                <button id="goBtn" class="btn btn-primary">Go</button>
+                <button id="pauseBtn" class="btn btn-secondary" disabled>Pause</button>
+                <button id="resetBtn" class="btn btn-warning">Reset</button>
+                <button id="randomBtn" class="btn btn-special">Random Start</button>
+            </div>
+            
+            <div class="control-group">
+                <label for="maxAmplitude">Max Random Amplitude:</label>
+                <input type="number" id="maxAmplitude" min="0.01" max="0.5" step="0.01" value="0.26">
+                <span class="amplitude-degrees">≈15°</span>
+            </div>
+            
+            <div class="control-group">
+                <button id="velocityBtn" class="btn btn-info">Set Velocities</button>
+            </div>
+            
+            <div class="status">
+                Status: <span id="statusText">Ready</span>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="cradle-container">
+                <canvas id="cradleCanvas"></canvas>
+            </div>
+            
+            <div class="graph-container">
+                <h3>Angular Position vs Time</h3>
+                <canvas id="graphCanvas"></canvas>
+                <div id="legend" class="legend"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Velocity Input Modal -->
+    <div id="velocityModal" class="modal">
+        <div class="modal-content">
+            <h3>Set Initial Angular Velocities</h3>
+            <div id="velocityInputs"></div>
+            <div class="modal-buttons">
+                <button id="applyVelocities" class="btn btn-primary">Apply</button>
+                <button id="cancelVelocities" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="physics.js"></script>
+    <script src="renderer.js"></script>
+    <script src="audio.js"></script>
+    <script src="graph.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
